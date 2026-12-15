@@ -29,4 +29,5 @@ imagen al compartir usen la dirección nueva.
 ## Otras carpetas
 
 - Las fotos `.jpeg` de la raíz son los originales; la web usa las de `public/`.
+- `animacion/` tiene los archivos para rehacer el rogel animado. No se publica.
 - `version-anterior/` es la primera versión, en HTML. No se publica.

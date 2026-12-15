@@ -51,3 +51,16 @@
   .servir { animation: servir 0.9s var(--ease-suave) backwards; }
   @keyframes servir { from { transform: translateY(2.2rem) scale(0.97); } }
 }
+
+/* Rogel que se arma al bajar: la escena queda fija mientras pasa su contenedor. */
+.armado canvas { visibility: hidden; }
+.armado[data-armado="en-curso"] canvas { visibility: visible; }
+.armado[data-armado="en-curso"] .armado-torta img { visibility: hidden; }
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 34rem) {
+  .armado-cuerpo { height: 250svh; }
+  .armado-escena { position: sticky; top: 0; height: 100svh; padding-top: 6rem; }
+  @media (width < 64rem) {
+    .armado-torta { flex: 1; min-height: 0; aspect-ratio: auto; }
+  }
+}

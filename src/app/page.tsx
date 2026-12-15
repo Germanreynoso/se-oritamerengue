@@ -4,6 +4,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { ProductGallery } from "@/components/ProductGallery";
+import { RogelArmado } from "@/components/RogelArmado";
 import { Testimonials } from "@/components/Testimonials";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { negocio, urlSitio } from "@/config/negocio";
@@ -35,6 +36,7 @@ export default function Inicio() {
       <main>
         <Hero />
         <ProductGallery />
+        <RogelArmado />
         <Benefits />
         {mostrarTestimonios ? <Testimonials /> : null}
         <WhatsAppCTA />

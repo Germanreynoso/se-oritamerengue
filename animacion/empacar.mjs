@@ -1,0 +1,3 @@
+import sharp from "sharp"; import { mkdirSync, readdirSync, statSync, rmSync } from "node:fs"; const [, , de, a] = process.argv;
+const fs = readdirSync(de).filter((f) => /^\d+\.png$/.test(f)).sort();
+for (const [w, q] of [[480, 66], [880, 62]]) { const d = `${a}/${w}`; rmSync(d, { recursive: true, force: true }); mkdirSync(d, { recursive: true }); let t = 0; for (const f of fs) { const o = `${d}/${f.replace("png", "webp")}`; await sharp(`${de}/${f}`).resize(w).webp({ quality: q, alphaQuality: 70, effort: 6 }).toFile(o); t += statSync(o).size; } console.log(w, fs.length, "cuadros", Math.round(t / 1024) + " KB"); }
