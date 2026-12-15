@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --color-crema: #fbf3e5;
+  --color-crema-honda: #f4e5cd;
+  --color-bordo: #7b1126;
+  --color-bordo-hondo: #5a0a1a;
+  --color-dorado: #e6b04a;
+  --color-dorado-hondo: #8f5f10;
+  --color-tinta: #3d1a18;
+  --color-whatsapp: #0f7a41;
+
+  --font-serif: var(--fuente-serif), Georgia, serif;
+  --font-mano: var(--fuente-mano), cursive;
+  --font-sans: var(--fuente-sans), system-ui, sans-serif;
+
+  --shadow-suave: 0 14px 30px -14px rgb(90 10 26 / 0.35);
+  --ease-suave: cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+@layer base {
+  html { scroll-padding-top: 5.5rem; }
+  body {
+    @apply bg-crema text-tinta font-sans text-lg leading-relaxed antialiased;
+    background-image: url("/marca/papel.webp");
+    background-size: 320px;
+    overflow-x: clip;
+  }
+  h1, h2, h3 { @apply font-serif text-balance; }
+  p { @apply text-pretty; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-bordo); outline-offset: 3px; }
+  .sobre-bordo :focus-visible { outline-color: var(--color-dorado); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+}
+
+@utility contenedor {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: var(--margen);
+}
+
+:root { --margen: clamp(1.15rem, 4.5vw, 4rem); }
+
+/* La mesa de la portada se asienta una sola vez al cargar. */
+@media (prefers-reduced-motion: no-preference) {
+  .servir { animation: servir 0.9s var(--ease-suave) backwards; }
+  @keyframes servir { from { transform: translateY(2.2rem) scale(0.97); } }
+}
