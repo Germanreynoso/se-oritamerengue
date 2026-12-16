@@ -1,11 +1,12 @@
 import { Croissant } from "lucide-react";
 import Image from "next/image";
+import { ProductPrice } from "@/components/ProductPrice";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import type { Producto } from "@/data/productos";
 import { enlaceProducto } from "@/lib/whatsapp";
 
 export function ProductCard({ producto }: { producto: Producto }) {
-  const { nombre, descripcion, foto, destacado = false } = producto;
+  const { nombre, descripcion, precios, foto, destacado = false } = producto;
   const etiqueta = `Consultar por ${nombre} en WhatsApp`;
 
   if (destacado) {
@@ -14,7 +15,8 @@ export function ProductCard({ producto }: { producto: Producto }) {
         <Foto foto={foto} sizes="(min-width: 1024px) 340px, (min-width: 640px) 50vw, 94vw" className="sm:aspect-auto sm:h-full" />
         <div className="flex flex-col items-start justify-center p-6 lg:p-7">
           <h3 className="text-4xl leading-none lg:text-5xl">{nombre}</h3>
-          <p className="mb-6 mt-4">{descripcion}</p>
+          <p className="mt-4">{descripcion}</p>
+          <ProductPrice precios={precios} className="mb-6 mt-4 text-dorado" grande />
           <WhatsAppButton href={enlaceProducto(nombre)} variante="dorado" etiqueta={etiqueta}>
             Consultar
           </WhatsAppButton>
@@ -29,7 +31,8 @@ export function ProductCard({ producto }: { producto: Producto }) {
         <Foto foto={foto} sizes="(min-width: 1024px) 300px, (min-width: 768px) 31vw, 46vw" />
       </div>
       <h3 className="mt-4 text-[1.35rem] leading-tight text-bordo lg:text-2xl">{nombre}</h3>
-      <p className="mb-4 mt-1.5 text-base leading-snug lg:text-lg">{descripcion}</p>
+      <p className="mt-1.5 text-base leading-snug lg:text-lg">{descripcion}</p>
+      <ProductPrice precios={precios} className="mb-4 mt-2.5 text-bordo" />
       <WhatsAppButton
         href={enlaceProducto(nombre)}
         variante="linea"

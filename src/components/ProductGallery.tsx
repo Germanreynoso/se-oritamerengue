@@ -18,7 +18,7 @@ export function ProductGallery() {
         ¿Qué se te antoja hoy?
       </h2>
       <p className="mt-4 max-w-2xl lg:text-xl">
-        Elegí, tocá “Consultar” y te respondemos por WhatsApp con precio y disponibilidad.
+        Elegí, tocá “Consultar” y coordinamos tu pedido por WhatsApp.
       </p>
 
       <div

@@ -13,7 +13,7 @@ npm run build      # compilar para producción
 | Para cambiar | Archivo |
 | --- | --- |
 | WhatsApp, redes, zona, horario, email | `src/config/negocio.ts` |
-| Productos y categorías | `src/data/productos.ts` (fotos 4:5 en `public/productos`) |
+| Productos, precios y categorías | `src/data/productos.ts` (fotos 4:5 en `public/productos`) |
 | Opiniones de clientes | `src/data/testimonios.ts` (hoy son ejemplos) |
 | Colores y tipografías | `src/app/globals.css` y `src/app/layout.tsx` |
 

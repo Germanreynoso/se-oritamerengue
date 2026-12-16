@@ -13,11 +13,22 @@ export const categorias = [
 
 export type CategoriaId = (typeof categorias)[number]["id"];
 
+export type Precio = {
+  /** En pesos y sin puntos: 4500. */
+  monto: number;
+  /** Tamaño, cantidad o forma a la que corresponde. */
+  detalle?: string;
+  /** Muestra "Desde" antes del monto. */
+  desde?: boolean;
+};
+
 export type Producto = {
   id: string;
   nombre: string;
   descripcion: string;
   categoria: CategoriaId;
+  /** Sin precios, la tarjeta dice "Precio a consultar". */
+  precios?: Precio[];
   /** Sin foto, la tarjeta muestra una ilustración. */
   foto?: { src: string; alt: string };
   /** Ocupa el doble de ancho. Conviene que haya uno solo. */
@@ -30,6 +41,7 @@ export const productos: Producto[] = [
     nombre: "Torta rogel",
     descripcion: "Capas finas y crocantes, mucho dulce de leche y copos de merengue arriba.",
     categoria: "tortas",
+    precios: [{ monto: 40000 }],
     foto: { src: "/productos/torta-rogel.webp", alt: "Torta rogel entera, con capas de dulce de leche y copos de merengue" },
     destacado: true,
   },
@@ -38,6 +50,7 @@ export const productos: Producto[] = [
     nombre: "Pan dulce",
     descripcion: "Glaseado y con frutas abrillantadas, adentro y arriba.",
     categoria: "pan-dulce",
+    precios: [{ monto: 6000, desde: true }],
     foto: { src: "/productos/pan-dulce.webp", alt: "Pan dulce glaseado con frutas abrillantadas en su molde de papel" },
   },
   {
@@ -45,6 +58,11 @@ export const productos: Producto[] = [
     nombre: "Alfajores de maicena",
     descripcion: "Tapitas que se deshacen, rellenas con dulce de leche.",
     categoria: "alfajores",
+    precios: [
+      { monto: 800, detalle: "Cada uno" },
+      { monto: 4500, detalle: "Media docena" },
+      { monto: 8000, detalle: "Docena" },
+    ],
     foto: { src: "/productos/alfajores-maicena.webp", alt: "Alfajores de maicena rellenos con dulce de leche" },
   },
   {
@@ -52,6 +70,7 @@ export const productos: Producto[] = [
     nombre: "Tiramisú",
     descripcion: "Capas de bizcocho, café y crema.",
     categoria: "tortas",
+    precios: [{ monto: 5500, detalle: "500 g" }],
     foto: { src: "/productos/tiramisu.webp", alt: "Porción de tiramisú sobre un plato con corazones azules" },
   },
   {
@@ -59,6 +78,7 @@ export const productos: Producto[] = [
     nombre: "Budines",
     descripcion: "Limón, chocolate, vainilla, pasas de uva o naranja.",
     categoria: "budines",
+    precios: [{ monto: 4000, detalle: "Rectangular" }],
     foto: { src: "/productos/budines.webp", alt: "Budines recién horneados en moldes de papel" },
   },
   {
@@ -79,6 +99,7 @@ export const productos: Producto[] = [
     nombre: "Budín de limón glaseado",
     descripcion: "Con glasé y ralladura de limón por encima.",
     categoria: "budines",
+    precios: [{ monto: 4000, detalle: "Rectangular" }],
     foto: { src: "/productos/budin-limon.webp", alt: "Budín de limón con glasé y ralladura" },
   },
   {
@@ -93,6 +114,7 @@ export const productos: Producto[] = [
     nombre: "Budín de chocolate",
     descripcion: "En forma de rosca, con azúcar impalpable.",
     categoria: "budines",
+    precios: [{ monto: 6000, detalle: "Redondo" }],
     foto: { src: "/productos/budin-chocolate.webp", alt: "Budín de chocolate en forma de rosca con azúcar impalpable" },
   },
   {
